@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proses Analisis - AI Plant Whisperer</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Sedang Menganalisis...</h1>
+            </div>
+        </header>
+
+        <!-- Loading Animation -->
+        <section class="loading-section">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <i class="fas fa-leaf spinner-icon"></i>
+            </div>
+            <p class="loading-text">Sistem AI sedang menganalisis data tanaman Anda</p>
+        </section>
+
+        <!-- Process Steps -->
+        <section class="process-steps">
+            <div class="step-item" id="step1">
+                <div class="step-icon">
+                    <i class="fas fa-image"></i>
+                </div>
+                <div class="step-content">
+                    <h4>Memproses Data Visual</h4>
+                    <p>Menganalisis gambar daun tanaman</p>
+                </div>
+                <div class="step-status">
+                    <i class="fas fa-spinner fa-spin"></i>
+                </div>
+            </div>
+
+            <div class="step-item" id="step2">
+                <div class="step-icon">
+                    <i class="fas fa-thermometer-half"></i>
+                </div>
+                <div class="step-content">
+                    <h4>Memproses Data Lingkungan</h4>
+                    <p>Menganalisis kelembaban, suhu, dan cahaya</p>
+                </div>
+                <div class="step-status">
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+
+            <div class="step-item" id="step3">
+                <div class="step-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <div class="step-content">
+                    <h4>Preprocessing Data</h4>
+                    <p>Normalisasi dan transformasi data</p>
+                </div>
+                <div class="step-status">
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+
+            <div class="step-item" id="step4">
+                <div class="step-icon">
+                    <i class="fas fa-project-diagram"></i>
+                </div>
+                <div class="step-content">
+                    <h4>Ekstraksi Fitur</h4>
+                    <p>Mengidentifikasi pola dan karakteristik</p>
+                </div>
+                <div class="step-status">
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+
+            <div class="step-item" id="step5">
+                <div class="step-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="step-content">
+                    <h4>Klasifikasi Kondisi Tanaman</h4>
+                    <p>Menentukan status kesehatan tanaman</p>
+                </div>
+                <div class="step-status">
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Bar -->
+        <section class="progress-section">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text">
+                <span id="progressPercent">0</span>% selesai
+            </p>
+        </section>
+
+        <!-- Fun Facts -->
+        <section class="fun-facts">
+            <div class="fact-card">
+                <i class="fas fa-info-circle"></i>
+                <p id="funFact">Tahukah Anda? Tanaman dapat berkomunikasi dengan tanaman lain melalui jaringan akar dan sinyal kimia.</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script>
+        // Start the analysis process when page loads
+        window.addEventListener('load', () => {
+            startAnalysisSimulation();
+        });
+    </script>
+</body>
+</html>

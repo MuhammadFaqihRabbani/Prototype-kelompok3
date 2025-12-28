@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Data Tanaman - AI Plant Whisperer</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <a href="dashboard.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div class="header-content">
+                <h1>Input Data Tanaman</h1>
+            </div>
+        </header>
+
+        <!-- Instruction -->
+        <section class="instruction-section">
+            <div class="instruction-card">
+                <i class="fas fa-lightbulb"></i>
+                <p>Upload foto daun tanaman dan masukkan data lingkungan untuk analisis kesehatan tanaman</p>
+            </div>
+        </section>
+
+        <!-- Input Form -->
+        <form id="plantInputForm" class="input-form">
+            <!-- Image Upload Section -->
+            <div class="form-section">
+                <h3><i class="fas fa-camera"></i> Foto Daun Tanaman</h3>
+                <div class="image-upload-container">
+                    <input type="file" id="plantImage" accept="image/*" required>
+                    <label for="plantImage" class="image-upload-label" id="uploadLabel">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Klik untuk upload foto</span>
+                        <small>Format: JPG, PNG (Max 5MB)</small>
+                    </label>
+                    <div id="imagePreview" class="image-preview" style="display: none;">
+                        <img id="previewImg" src="" alt="Preview">
+                        <button type="button" class="remove-image-btn" onclick="removeImage()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Environmental Data Section -->
+            <div class="form-section">
+                <h3><i class="fas fa-thermometer-half"></i> Data Lingkungan</h3>
+                
+                <!-- Soil Moisture -->
+                <div class="form-group">
+                    <label for="soilMoisture">
+                        <i class="fas fa-tint"></i>
+                        Kelembaban Tanah
+                    </label>
+                    <div class="input-with-unit">
+                        <input type="number" id="soilMoisture" min="0" max="100" value="45" required>
+                        <span class="unit">%</span>
+                    </div>
+                    <input type="range" id="soilMoistureRange" min="0" max="100" value="45" class="range-slider">
+                    <div class="range-labels">
+                        <span>Kering (0%)</span>
+                        <span>Basah (100%)</span>
+                    </div>
+                </div>
+
+                <!-- Temperature -->
+                <div class="form-group">
+                    <label for="temperature">
+                        <i class="fas fa-temperature-high"></i>
+                        Suhu Udara
+                    </label>
+                    <div class="input-with-unit">
+                        <input type="number" id="temperature" min="0" max="50" value="29" required>
+                        <span class="unit">°C</span>
+                    </div>
+                    <input type="range" id="temperatureRange" min="0" max="50" value="29" class="range-slider">
+                    <div class="range-labels">
+                        <span>Dingin (0°C)</span>
+                        <span>Panas (50°C)</span>
+                    </div>
+                </div>
+
+                <!-- Light Intensity -->
+                <div class="form-group">
+                    <label for="lightIntensity">
+                        <i class="fas fa-sun"></i>
+                        Intensitas Cahaya
+                    </label>
+                    <select id="lightIntensity" required>
+                        <option value="">Pilih intensitas cahaya</option>
+                        <option value="low">Rendah (< 5000 lux)</option>
+                        <option value="medium" selected>Sedang (5000-15000 lux)</option>
+                        <option value="high">Tinggi (> 15000 lux)</option>
+                    </select>
+                </div>
+
+                <!-- Plant Name (Optional) -->
+                <div class="form-group">
+                    <label for="plantName">
+                        <i class="fas fa-leaf"></i>
+                        Nama Tanaman (Opsional)
+                    </label>
+                    <input type="text" id="plantName" placeholder="Contoh: Tomat, Cabai, Padi">
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary btn-large">
+                <i class="fas fa-search"></i>
+                Analisis Tanaman
+            </button>
+        </form>
+
+        <!-- Quick Fill Buttons -->
+        <section class="quick-fill-section">
+            <h4>Data Contoh Cepat:</h4>
+            <div class="quick-fill-buttons">
+                <button type="button" class="btn btn-secondary btn-small" onclick="fillSampleData(1)">
+                    <i class="fas fa-check-circle"></i> Sehat
+                </button>
+                <button type="button" class="btn btn-secondary btn-small" onclick="fillSampleData(2)">
+                    <i class="fas fa-exclamation-triangle"></i> Stres Air
+                </button>
+                <button type="button" class="btn btn-secondary btn-small" onclick="fillSampleData(3)">
+                    <i class="fas fa-flask"></i> Defisiensi
+                </button>
+            </div>
+        </section>
+
+        <!-- Navigation Menu -->
+        <nav class="bottom-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="input.html" class="nav-item active">
+                <i class="fas fa-plus-circle"></i>
+                <span>Analisis</span>
+            </a>
+            <a href="ethics.html" class="nav-item">
+                <i class="fas fa-info-circle"></i>
+                <span>Info</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="../data/dummy-data.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+</html>

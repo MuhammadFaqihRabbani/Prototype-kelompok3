@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Analisis - AI Plant Whisperer</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <a href="dashboard.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div class="header-content">
+                <h1>Hasil Analisis</h1>
+            </div>
+        </header>
+
+        <!-- Analysis Complete -->
+        <section class="completion-section">
+            <div class="completion-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Analisis Selesai!</h2>
+            <p>Sistem telah selesai menganalisis data tanaman Anda</p>
+        </section>
+
+        <!-- Plant Condition Card -->
+        <section class="result-card condition-card">
+            <div class="card-header">
+                <h3><i class="fas fa-heartbeat"></i> Status Kondisi Tanaman</h3>
+            </div>
+            <div class="condition-status" id="conditionStatus">
+                <div class="status-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h2 class="status-text" id="statusText">Sehat</h2>
+                <p class="status-description" id="statusDescription">Tanaman dalam kondisi baik dan sehat</p>
+            </div>
+        </section>
+
+        <!-- Confidence Score -->
+        <section class="result-card confidence-card">
+            <div class="card-header">
+                <h3><i class="fas fa-chart-line"></i> Tingkat Kepercayaan</h3>
+            </div>
+            <div class="confidence-content">
+                <div class="confidence-circle">
+                    <svg class="progress-ring" width="120" height="120">
+                        <circle class="progress-ring-circle-bg" cx="60" cy="60" r="54"></circle>
+                        <circle class="progress-ring-circle" id="confidenceCircle" cx="60" cy="60" r="54"></circle>
+                    </svg>
+                    <div class="confidence-value" id="confidenceValue">92%</div>
+                </div>
+                <p class="confidence-label">Tingkat kepercayaan analisis</p>
+                <div class="confidence-note" id="confidenceNote">
+                    <!-- Will be populated by JS if confidence is low -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Environmental Data Summary -->
+        <section class="result-card environmental-card">
+            <div class="card-header">
+                <h3><i class="fas fa-cloud-sun"></i> Data Lingkungan</h3>
+            </div>
+            <div class="environmental-data">
+                <div class="env-item">
+                    <i class="fas fa-tint"></i>
+                    <div class="env-info">
+                        <span class="env-label">Kelembaban Tanah</span>
+                        <span class="env-value" id="envMoisture">45%</span>
+                    </div>
+                    <div class="env-status" id="moistureStatus">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+                <div class="env-item">
+                    <i class="fas fa-temperature-high"></i>
+                    <div class="env-info">
+                        <span class="env-label">Suhu Udara</span>
+                        <span class="env-value" id="envTemp">29°C</span>
+                    </div>
+                    <div class="env-status" id="tempStatus">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+                <div class="env-item">
+                    <i class="fas fa-sun"></i>
+                    <div class="env-info">
+                        <span class="env-label">Intensitas Cahaya</span>
+                        <span class="env-value" id="envLight">Sedang</span>
+                    </div>
+                    <div class="env-status" id="lightStatus">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommendations -->
+        <section class="result-card recommendations-card">
+            <div class="card-header">
+                <h3><i class="fas fa-clipboard-list"></i> Rekomendasi Perawatan</h3>
+            </div>
+            <div class="recommendations-list" id="recommendationsList">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Visualization Placeholder -->
+        <section class="result-card visualization-card">
+            <div class="card-header">
+                <h3><i class="fas fa-chart-bar"></i> Visualisasi Data</h3>
+            </div>
+            <div class="visualization-placeholder">
+                <div class="chart-bars">
+                    <div class="bar-item">
+                        <div class="bar" style="height: 75%;" data-label="Kesehatan"></div>
+                        <span>Kesehatan</span>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar" style="height: 60%;" data-label="Nutrisi"></div>
+                        <span>Nutrisi</span>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar" style="height: 85%;" data-label="Kelembaban"></div>
+                        <span>Kelembaban</span>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar" style="height: 70%;" data-label="Suhu"></div>
+                        <span>Suhu</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Details -->
+        <section class="result-card details-card">
+            <div class="card-header">
+                <h3><i class="fas fa-info-circle"></i> Detail Analisis</h3>
+            </div>
+            <div class="details-list">
+                <div class="detail-item">
+                    <span class="detail-label">Model Versi:</span>
+                    <span class="detail-value">v2.4.1</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Waktu Analisis:</span>
+                    <span class="detail-value" id="analysisTime">-</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">ID Analisis:</span>
+                    <span class="detail-value" id="analysisId">-</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="action-buttons">
+            <a href="input.html" class="btn btn-secondary">
+                <i class="fas fa-redo"></i>
+                Analisis Baru
+            </a>
+            <a href="ethics.html" class="btn btn-outline">
+                <i class="fas fa-shield-alt"></i>
+                Lihat Etika & Transparansi
+            </a>
+        </section>
+
+        <!-- Navigation Menu -->
+        <nav class="bottom-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </a>
+            <a href="input.html" class="nav-item">
+                <i class="fas fa-plus-circle"></i>
+                <span>Analisis</span>
+            </a>
+            <a href="ethics.html" class="nav-item">
+                <i class="fas fa-info-circle"></i>
+                <span>Info</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="../data/dummy-data.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        // Display results when page loads
+        window.addEventListener('load', () => {
+            displayAnalysisResults();
+        });
+    </script>
+</body>
+</html>
